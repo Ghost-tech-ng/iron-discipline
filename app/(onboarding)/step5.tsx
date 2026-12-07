@@ -104,7 +104,7 @@ export default function Step5Screen() {
             {profile.name ? `You're set, ${profile.name.split(' ')[0]}.` : "You're set."}
           </Text>
           <Text style={styles.subtitle}>
-            Here's your system. Execute it daily.
+            Here&apos;s your system. Execute it daily.
           </Text>
         </View>
 

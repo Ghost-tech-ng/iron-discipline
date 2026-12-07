@@ -64,8 +64,12 @@ export default function NutritionScreen() {
         setAiGenerated(true);
         setExpandedMeal(null);
       }
-    } catch {
-      // silently fail — keep current plan
+    } catch (err) {
+      console.warn('Meal plan refresh failed', err);
+      Alert.alert(
+        "Couldn't refresh your meal plan",
+        `Your current plan is unchanged. ${err instanceof Error ? err.message : 'Try again in a moment.'}`
+      );
     } finally {
       setRefreshing(false);
     }
@@ -414,7 +418,7 @@ export default function NutritionScreen() {
         {today.entries.length > 0 && (
           <Animated.View entering={FadeInDown.delay(160).duration(450)}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionLabel}>TODAY'S MEALS</Text>
+              <Text style={styles.sectionLabel}>TODAY&apos;S MEALS</Text>
               <Text style={styles.sectionCount}>{today.entries.length} entries</Text>
             </View>
             <Card style={styles.mealsCard}>
