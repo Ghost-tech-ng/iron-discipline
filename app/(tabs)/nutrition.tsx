@@ -64,8 +64,12 @@ export default function NutritionScreen() {
         setAiGenerated(true);
         setExpandedMeal(null);
       }
-    } catch {
-      // silently fail — keep current plan
+    } catch (err) {
+      console.warn('Meal plan refresh failed', err);
+      Alert.alert(
+        "Couldn't refresh your meal plan",
+        `Your current plan is unchanged. ${err instanceof Error ? err.message : 'Try again in a moment.'}`
+      );
     } finally {
       setRefreshing(false);
     }
