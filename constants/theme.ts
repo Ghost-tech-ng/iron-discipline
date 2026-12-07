@@ -44,7 +44,7 @@ export const LightColors = {
   rest: '#9ca3af',
 } as const;
 
-export type ColorScheme = typeof DarkColors;
+export type ColorScheme = { readonly [K in keyof typeof DarkColors]: string };
 
 // Kept for any non-reactive static usage (e.g. navigation config)
 export const Colors = DarkColors;
