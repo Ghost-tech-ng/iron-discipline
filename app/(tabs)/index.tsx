@@ -308,7 +308,7 @@ export default function DashboardScreen() {
         {/* Today's session */}
         <Animated.View entering={FadeInDown.delay(160).duration(450)}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>TODAY'S SESSION</Text>
+            <Text style={styles.sectionTitle}>TODAY&apos;S SESSION</Text>
           </View>
           {session ? (
             <PressableScale onPress={() => router.push({ pathname: '/workout/[id]', params: { id: session.type } })}>

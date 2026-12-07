@@ -151,7 +151,7 @@ export function CoachCard({ data }: Props) {
           <View style={styles.row}>
             <Ionicons name="hardware-chip-outline" size={16} color={Colors.accent} />
             <Text style={styles.title}>AI COACH</Text>
-            <Text style={[styles.askBtnText, { flex: 0 }]}>Tap for today's feedback</Text>
+            <Text style={[styles.askBtnText, { flex: 0 }]}>Tap for today&apos;s feedback</Text>
           </View>
         </Card>
       </Pressable>
@@ -215,7 +215,7 @@ export function CoachCard({ data }: Props) {
             >
               {message && (
                 <View style={styles.feedbackBlock}>
-                  <Text style={styles.feedbackLabel}>TODAY'S FEEDBACK</Text>
+                  <Text style={styles.feedbackLabel}>TODAY&apos;S FEEDBACK</Text>
                   <Text style={styles.feedbackText}>{message}</Text>
                 </View>
               )}

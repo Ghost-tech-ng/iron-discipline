@@ -414,7 +414,7 @@ export default function NutritionScreen() {
         {today.entries.length > 0 && (
           <Animated.View entering={FadeInDown.delay(160).duration(450)}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionLabel}>TODAY'S MEALS</Text>
+              <Text style={styles.sectionLabel}>TODAY&apos;S MEALS</Text>
               <Text style={styles.sectionCount}>{today.entries.length} entries</Text>
             </View>
             <Card style={styles.mealsCard}>

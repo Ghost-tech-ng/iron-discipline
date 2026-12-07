@@ -42,7 +42,7 @@ import { useSyncStore } from '../../store/syncStore';
 import { useColors } from '../../hooks/useColors';
 import { NoiseOverlay } from '../../components/ui/NoiseOverlay';
 import { Colors, Spacing, Typography } from '../../constants/theme';
-import { getActivePlanStatus } from '../../constants/plan';
+import { getActivePlanStatus, type PlanStatus } from '../../constants/plan';
 import { useActivePlanTargets } from '../../hooks/useActivePlanTargets';
 
 const SCREEN_W = Dimensions.get('window').width;
@@ -334,7 +334,7 @@ export default function ProgressScreen() {
             }}>
               <Ionicons name="warning" size={20} color={Colors.accentRed} />
               <Text style={{ ...Typography.small, color: Colors.primary, flex: 1, lineHeight: 18 }}>
-                <Text style={{ fontWeight: '700', color: Colors.accentRed }}>{daysSinceCheckIn} days</Text> since your last weigh-in. You can't track progress you're not measuring — log one now.
+                <Text style={{ fontWeight: '700', color: Colors.accentRed }}>{daysSinceCheckIn} days</Text> since your last weigh-in. You can&apos;t track progress you&apos;re not measuring — log one now.
               </Text>
             </View>
           </Animated.View>
@@ -917,10 +917,17 @@ function DietAuditCard({
 }
 
 function PushCountdownCard() {
-  const Colors = useColors();
   const status = getActivePlanStatus();
-
   if (!status.isActive) return null;
+  return <PushCountdownCardContent status={status} />;
+}
+
+function PushCountdownCardContent({
+  status,
+}: {
+  status: Extract<PlanStatus, { isActive: true }>;
+}) {
+  const Colors = useColors();
 
   const { phase, dayNumber, daysRemaining, totalDays, isRefeedDay, isPeakDay } = status;
 
